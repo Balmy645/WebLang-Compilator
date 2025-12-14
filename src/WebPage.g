@@ -21,6 +21,7 @@ import java.io.FileWriter;
     public StringBuilder css = new StringBuilder();
 
     // CRUD
+    String currentCrudDB = null;
     public String crudDatabase = "";
     public String crudTable = "";
     public java.util.List<String> crudFields = new java.util.ArrayList<String>();
@@ -134,7 +135,7 @@ private void generateCreate(CrudDef def) throws Exception {
         fw.write("$" + f + " = "+"$"+"_POST['" + f + "'];\n");
     }
 
-    fw.write("\n"+"$"+"sql = \"INSERT INTO " + crudTable + " (");
+    fw.write("\n"+"$"+"sql = \"INSERT INTO " + def.table + " (");
     fw.write(String.join(",", def.fields));
     fw.write(") VALUES (");
 
@@ -162,7 +163,7 @@ private void generateCreate(CrudDef def) throws Exception {
 //------------------------------------
 
 private void generateRead(CrudDef def) throws Exception {
-    FileWriter fw = new FileWriter("create_" + def.table + ".php");
+    FileWriter fw = new FileWriter("read_" + def.table + ".php");
 
     fw.write("<?php\ninclude 'db.php';\n");
     fw.write("$"+"stmt = "+"$"+"pdo->query(\"SELECT * FROM " + def.table + "\");\n");
@@ -178,7 +179,7 @@ private void generateRead(CrudDef def) throws Exception {
 //------------------------------------------
 
 private void generateUpdate(CrudDef def) throws Exception {
-    FileWriter fw = new FileWriter("create_" + def.table + ".php");
+    FileWriter fw = new FileWriter("update_" + def.table + ".php");
 
     fw.write("<?php\ninclude 'db.php';\n");
     fw.write("$"+"id = "+"$"+"_POST['id'];\n");
@@ -216,7 +217,7 @@ private void generateUpdate(CrudDef def) throws Exception {
 //------------------------------------------------------------
 
 private void generateDelete(CrudDef def) throws Exception {
-    FileWriter fw = new FileWriter("create_" + def.table + ".php");
+    FileWriter fw = new FileWriter("delete_" + def.table + ".php");
 
     fw.write("<?php\ninclude 'db.php';\n");
     fw.write("$"+"id = "+"$"+"_GET['id'];\n");
@@ -321,8 +322,7 @@ block
     | menu
     | seccion
     | texto
-    | crud_block {
-    }
+    | crud_block
     | estilos
     ;
 
@@ -420,22 +420,14 @@ atributo
 crud_block
     : 'crud' 'inicio' NL?
         'bdd' db=IDENT NL?
-        'tabla' tab=IDENT NL?
-            (campo)+
-        'fintabla' NL?
+        {
+          currentCrudDB = $db.getText();
+        }
+            ( tabla_def )+
       'crud' 'fin' NL?
       {
-          CrudDef def = new CrudDef();
-          def.database = $db.getText();
-          def.table = $tab.getText();
-          def.fields.addAll(crudFields);
 
-          crudDefs.add(def);
-          crudFields.clear();
-
-          html.append("<section class=\"crud\">\n");
-          html.append("<h2>CRUD: " + escapeHtml(def.table) + "</h2>\n");
-          html.append("</section>\n");
+          
       }
     ;
 
@@ -446,6 +438,25 @@ campo
     : 'campo' name=IDENT NL?
       {
          crudFields.add($name.getText());
+      }
+    ;
+//Se agregó table def para evitar error de generación de 1 php 
+tabla_def
+    : 'tabla' tab=IDENT NL?
+        (campo)+
+      'fintabla' NL?
+      {
+          CrudDef def = new CrudDef();
+          def.database = currentCrudDB;
+          def.table = $tab.getText();
+          def.fields.addAll(crudFields);
+
+          crudDefs.add(def);
+          crudFields.clear();
+          
+          html.append("<section class=\"crud\">\n");
+          html.append("<h2>CRUD: " + escapeHtml(def.table) + "</h2>\n");
+          html.append("</section>\n");
       }
     ;
 

@@ -1,7 +1,14 @@
 <?php
 include 'db.php';
-$id = $_GET['id'];
-$stmt = $pdo->prepare("DELETE FROM ventas WHERE id=?");
-$stmt->execute([$id]);
-echo "Eliminado";
+$producto_id = $_POST['producto_id'];
+$cliente_id = $_POST['cliente_id'];
+$total = $_POST['total'];
+
+$sql = "INSERT INTO ventas (producto_id,cliente_id,total) VALUES (?,?,?)";
+$stmt = $pdo->prepare($sql);
+$stmt->bindValue(1, $producto_id);
+$stmt->bindValue(2, $cliente_id);
+$stmt->bindValue(3, $total);
+$stmt->execute();
+echo "Registro insertado";
 ?>

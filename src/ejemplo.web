@@ -1,37 +1,52 @@
 inicio pagina
 
-titulo "Sistema de Tienda" estilo "color:darkblue; font-size:26px;"
-texto "Ejemplo de generación automática de CRUD y base de datos"
+titulo "Sistema de Tienda" estilo "color: darkblue; text-align: center;"
+
+menu opciones
+
+texto "Bienvenido al sistema de gestión de la tienda" estilo "font-size: 18px;"
 
 linea simple
 
-crud inicio
-    bdd tiendaDB
+seccion portada logo.png banner.jpg
+descripcion: "Sistema CRUD generado automáticamente"
+autor: "Equipo de Desarrollo"
 
-    tabla productos
-        campo id
-        campo nombre
-        campo precio
-        campo existencia
-    fintabla
-crud fin
+css inicio
+body {
+  font-family: Arial;
+}
+section {
+  margin: 20px;
+}
+
+css fin
+
+
 crud inicio
 bdd tiendaDB
-    tabla clientes
-        campo id
-        campo nombre
-        campo correo
-        campo telefono
-    fintabla
-crud fin
-crud inicio
-bdd tiendaDB
-    tabla ventas
-        campo id
-        campo fecha
-        campo total
-    fintabla
+
+tabla productos
+campo nombre
+campo precio
+campo stock
+fintabla
+
+tabla clientes
+campo nombre
+campo email
+campo telefono
+fintabla
+
+tabla ventas
+campo producto_id
+campo cliente_id
+campo total
+fintabla
 
 crud fin
+
+
+texto "Gracias por usar el sistema" estilo "font-style: italic;"
 
 fin pagina
