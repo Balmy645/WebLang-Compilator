@@ -1,6 +1,6 @@
 <?php
 $host = "localhost";
-$db   = "tiendaDB";
+$db   = "empresa";
 $user = "root";
 $pass = "";
 $pdo = new PDO("mysql:host=$host;dbname=$db", $user, $pass);

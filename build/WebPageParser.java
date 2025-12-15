@@ -1,4 +1,4 @@
-// $ANTLR 3.5.2 src/WebPage.g 2025-12-15 10:50:21
+// $ANTLR 3.5.2 src/WebPage.g 2025-12-15 14:21:08
 
 package compiladorhtml;
 import org.antlr.runtime.*;
@@ -122,12 +122,26 @@ public class WebPageParser extends Parser {
 	}
 
 	private void generateCrudPHP(CrudDef def) throws Exception {
+	        generateDBPHP(def);
 	    generateCreate(def);
 	    generateRead(def);
 	    generateUpdate(def);
 	    generateDelete(def);
 	}
+	private void generateDBPHP(CrudDef def) throws Exception {
 
+	java.io.FileWriter db = new java.io.FileWriter("db.php");
+	        db.write("<?php\n");
+	        db.write("$" + "host = \"localhost\";\n");
+	        db.write("$" + "db   = \"" + currentCrudDB + "\";\n");
+	        db.write("$" + "user = \"root\";\n");
+	        db.write("$" + "pass = \"\";\n");
+	        db.write("$" + "pdo = new PDO(\"mysql:host="+"$"+"host;dbname="+"$"+"db\", "+"$"+"user, "+"$"+"pass);\n");
+	        db.write("$" + "pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n");
+	        db.write("?>\n");
+	        db.close();
+
+	}
 
 	//No longer in use
 	private void generateSQLAndPHP() {
@@ -245,6 +259,8 @@ public class WebPageParser extends Parser {
 	}
 
 
+
+
 	//------------------------------------------
 	//-----------UPDATE-------------------------
 	//------------------------------------------
@@ -260,7 +276,7 @@ public class WebPageParser extends Parser {
 
 	    }
 
-	    fw.write("$"+"sql = \"UPDATE " + crudTable + " SET ");
+	    fw.write("$"+"sql = \"UPDATE " + def.table + " SET ");
 
 	    for (int i = 0; i < def.fields.size(); i++) {
 	        fw.write(def.fields.get(i) + "=?");
@@ -362,15 +378,15 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "page"
-	// src/WebPage.g:317:1: page : 'inicio' 'pagina' ( NL )? ( block )* 'fin' 'pagina' EOF ;
+	// src/WebPage.g:333:1: page : 'inicio' 'pagina' ( NL )? ( block )* 'fin' 'pagina' EOF ;
 	public final void page() throws RecognitionException {
 		try {
-			// src/WebPage.g:318:5: ( 'inicio' 'pagina' ( NL )? ( block )* 'fin' 'pagina' EOF )
-			// src/WebPage.g:318:7: 'inicio' 'pagina' ( NL )? ( block )* 'fin' 'pagina' EOF
+			// src/WebPage.g:334:5: ( 'inicio' 'pagina' ( NL )? ( block )* 'fin' 'pagina' EOF )
+			// src/WebPage.g:334:7: 'inicio' 'pagina' ( NL )? ( block )* 'fin' 'pagina' EOF
 			{
 			match(input,18,FOLLOW_18_in_page50); 
 			match(input,22,FOLLOW_22_in_page52); 
-			// src/WebPage.g:318:25: ( NL )?
+			// src/WebPage.g:334:25: ( NL )?
 			int alt1=2;
 			int LA1_0 = input.LA(1);
 			if ( (LA1_0==NL) ) {
@@ -378,7 +394,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt1) {
 				case 1 :
-					// src/WebPage.g:318:25: NL
+					// src/WebPage.g:334:25: NL
 					{
 					match(input,NL,FOLLOW_NL_in_page54); 
 					}
@@ -386,7 +402,7 @@ public class WebPageParser extends Parser {
 
 			}
 
-			// src/WebPage.g:318:29: ( block )*
+			// src/WebPage.g:334:29: ( block )*
 			loop2:
 			while (true) {
 				int alt2=2;
@@ -397,7 +413,7 @@ public class WebPageParser extends Parser {
 
 				switch (alt2) {
 				case 1 :
-					// src/WebPage.g:318:29: block
+					// src/WebPage.g:334:29: block
 					{
 					pushFollow(FOLLOW_block_in_page57);
 					block();
@@ -449,10 +465,10 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "block"
-	// src/WebPage.g:340:1: block : ( linea_simple | titulo | menu | seccion | texto | crud_block | estilos );
+	// src/WebPage.g:356:1: block : ( linea_simple | titulo | menu | seccion | texto | crud_block | estilos );
 	public final void block() throws RecognitionException {
 		try {
-			// src/WebPage.g:341:5: ( linea_simple | titulo | menu | seccion | texto | crud_block | estilos )
+			// src/WebPage.g:357:5: ( linea_simple | titulo | menu | seccion | texto | crud_block | estilos )
 			int alt3=7;
 			switch ( input.LA(1) ) {
 			case 19:
@@ -497,7 +513,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt3) {
 				case 1 :
-					// src/WebPage.g:341:7: linea_simple
+					// src/WebPage.g:357:7: linea_simple
 					{
 					pushFollow(FOLLOW_linea_simple_in_block89);
 					linea_simple();
@@ -506,7 +522,7 @@ public class WebPageParser extends Parser {
 					}
 					break;
 				case 2 :
-					// src/WebPage.g:342:7: titulo
+					// src/WebPage.g:358:7: titulo
 					{
 					pushFollow(FOLLOW_titulo_in_block97);
 					titulo();
@@ -515,7 +531,7 @@ public class WebPageParser extends Parser {
 					}
 					break;
 				case 3 :
-					// src/WebPage.g:343:7: menu
+					// src/WebPage.g:359:7: menu
 					{
 					pushFollow(FOLLOW_menu_in_block105);
 					menu();
@@ -524,7 +540,7 @@ public class WebPageParser extends Parser {
 					}
 					break;
 				case 4 :
-					// src/WebPage.g:344:7: seccion
+					// src/WebPage.g:360:7: seccion
 					{
 					pushFollow(FOLLOW_seccion_in_block113);
 					seccion();
@@ -533,7 +549,7 @@ public class WebPageParser extends Parser {
 					}
 					break;
 				case 5 :
-					// src/WebPage.g:345:7: texto
+					// src/WebPage.g:361:7: texto
 					{
 					pushFollow(FOLLOW_texto_in_block121);
 					texto();
@@ -542,7 +558,7 @@ public class WebPageParser extends Parser {
 					}
 					break;
 				case 6 :
-					// src/WebPage.g:346:7: crud_block
+					// src/WebPage.g:362:7: crud_block
 					{
 					pushFollow(FOLLOW_crud_block_in_block129);
 					crud_block();
@@ -551,7 +567,7 @@ public class WebPageParser extends Parser {
 					}
 					break;
 				case 7 :
-					// src/WebPage.g:347:7: estilos
+					// src/WebPage.g:363:7: estilos
 					{
 					pushFollow(FOLLOW_estilos_in_block137);
 					estilos();
@@ -575,15 +591,15 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "linea_simple"
-	// src/WebPage.g:354:1: linea_simple : 'linea' 'simple' ( NL )? ;
+	// src/WebPage.g:370:1: linea_simple : 'linea' 'simple' ( NL )? ;
 	public final void linea_simple() throws RecognitionException {
 		try {
-			// src/WebPage.g:355:5: ( 'linea' 'simple' ( NL )? )
-			// src/WebPage.g:355:7: 'linea' 'simple' ( NL )?
+			// src/WebPage.g:371:5: ( 'linea' 'simple' ( NL )? )
+			// src/WebPage.g:371:7: 'linea' 'simple' ( NL )?
 			{
 			match(input,19,FOLLOW_19_in_linea_simple157); 
 			match(input,24,FOLLOW_24_in_linea_simple159); 
-			// src/WebPage.g:355:24: ( NL )?
+			// src/WebPage.g:371:24: ( NL )?
 			int alt4=2;
 			int LA4_0 = input.LA(1);
 			if ( (LA4_0==NL) ) {
@@ -591,7 +607,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt4) {
 				case 1 :
-					// src/WebPage.g:355:24: NL
+					// src/WebPage.g:371:24: NL
 					{
 					match(input,NL,FOLLOW_NL_in_linea_simple161); 
 					}
@@ -621,7 +637,7 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "titulo"
-	// src/WebPage.g:362:1: titulo : 'titulo' s= STRING ( 'estilo' st= STRING )? ( NL )? ;
+	// src/WebPage.g:378:1: titulo : 'titulo' s= STRING ( 'estilo' st= STRING )? ( NL )? ;
 	public final WebPageParser.titulo_return titulo() throws RecognitionException {
 		WebPageParser.titulo_return retval = new WebPageParser.titulo_return();
 		retval.start = input.LT(1);
@@ -630,12 +646,12 @@ public class WebPageParser extends Parser {
 		Token st=null;
 
 		try {
-			// src/WebPage.g:363:5: ( 'titulo' s= STRING ( 'estilo' st= STRING )? ( NL )? )
-			// src/WebPage.g:363:7: 'titulo' s= STRING ( 'estilo' st= STRING )? ( NL )?
+			// src/WebPage.g:379:5: ( 'titulo' s= STRING ( 'estilo' st= STRING )? ( NL )? )
+			// src/WebPage.g:379:7: 'titulo' s= STRING ( 'estilo' st= STRING )? ( NL )?
 			{
 			match(input,27,FOLLOW_27_in_titulo188); 
 			s=(Token)match(input,STRING,FOLLOW_STRING_in_titulo192); 
-			// src/WebPage.g:363:25: ( 'estilo' st= STRING )?
+			// src/WebPage.g:379:25: ( 'estilo' st= STRING )?
 			int alt5=2;
 			int LA5_0 = input.LA(1);
 			if ( (LA5_0==15) ) {
@@ -643,7 +659,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt5) {
 				case 1 :
-					// src/WebPage.g:363:27: 'estilo' st= STRING
+					// src/WebPage.g:379:27: 'estilo' st= STRING
 					{
 					match(input,15,FOLLOW_15_in_titulo196); 
 					st=(Token)match(input,STRING,FOLLOW_STRING_in_titulo200); 
@@ -652,7 +668,7 @@ public class WebPageParser extends Parser {
 
 			}
 
-			// src/WebPage.g:363:49: ( NL )?
+			// src/WebPage.g:379:49: ( NL )?
 			int alt6=2;
 			int LA6_0 = input.LA(1);
 			if ( (LA6_0==NL) ) {
@@ -660,7 +676,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt6) {
 				case 1 :
-					// src/WebPage.g:363:49: NL
+					// src/WebPage.g:379:49: NL
 					{
 					match(input,NL,FOLLOW_NL_in_titulo205); 
 					}
@@ -693,15 +709,15 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "menu"
-	// src/WebPage.g:372:1: menu : 'menu' 'opciones' ( NL )? ;
+	// src/WebPage.g:388:1: menu : 'menu' 'opciones' ( NL )? ;
 	public final void menu() throws RecognitionException {
 		try {
-			// src/WebPage.g:373:5: ( 'menu' 'opciones' ( NL )? )
-			// src/WebPage.g:373:7: 'menu' 'opciones' ( NL )?
+			// src/WebPage.g:389:5: ( 'menu' 'opciones' ( NL )? )
+			// src/WebPage.g:389:7: 'menu' 'opciones' ( NL )?
 			{
 			match(input,20,FOLLOW_20_in_menu231); 
 			match(input,21,FOLLOW_21_in_menu233); 
-			// src/WebPage.g:373:25: ( NL )?
+			// src/WebPage.g:389:25: ( NL )?
 			int alt7=2;
 			int LA7_0 = input.LA(1);
 			if ( (LA7_0==NL) ) {
@@ -709,7 +725,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt7) {
 				case 1 :
-					// src/WebPage.g:373:25: NL
+					// src/WebPage.g:389:25: NL
 					{
 					match(input,NL,FOLLOW_NL_in_menu235); 
 					}
@@ -739,18 +755,18 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "seccion"
-	// src/WebPage.g:388:1: seccion : 'seccion' IDENT (il= imagenList )? ( atributo )* ( NL )? ;
+	// src/WebPage.g:404:1: seccion : 'seccion' IDENT (il= imagenList )? ( atributo )* ( NL )? ;
 	public final void seccion() throws RecognitionException {
 		Token IDENT1=null;
 		String il =null;
 
 		try {
-			// src/WebPage.g:389:5: ( 'seccion' IDENT (il= imagenList )? ( atributo )* ( NL )? )
-			// src/WebPage.g:389:7: 'seccion' IDENT (il= imagenList )? ( atributo )* ( NL )?
+			// src/WebPage.g:405:5: ( 'seccion' IDENT (il= imagenList )? ( atributo )* ( NL )? )
+			// src/WebPage.g:405:7: 'seccion' IDENT (il= imagenList )? ( atributo )* ( NL )?
 			{
 			match(input,23,FOLLOW_23_in_seccion266); 
 			IDENT1=(Token)match(input,IDENT,FOLLOW_IDENT_in_seccion268); 
-			// src/WebPage.g:389:23: (il= imagenList )?
+			// src/WebPage.g:405:23: (il= imagenList )?
 			int alt8=2;
 			int LA8_0 = input.LA(1);
 			if ( (LA8_0==IDENT) ) {
@@ -761,7 +777,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt8) {
 				case 1 :
-					// src/WebPage.g:389:24: il= imagenList
+					// src/WebPage.g:405:24: il= imagenList
 					{
 					pushFollow(FOLLOW_imagenList_in_seccion273);
 					il=imagenList();
@@ -772,7 +788,7 @@ public class WebPageParser extends Parser {
 
 			}
 
-			// src/WebPage.g:389:40: ( atributo )*
+			// src/WebPage.g:405:40: ( atributo )*
 			loop9:
 			while (true) {
 				int alt9=2;
@@ -783,7 +799,7 @@ public class WebPageParser extends Parser {
 
 				switch (alt9) {
 				case 1 :
-					// src/WebPage.g:389:41: atributo
+					// src/WebPage.g:405:41: atributo
 					{
 					pushFollow(FOLLOW_atributo_in_seccion278);
 					atributo();
@@ -797,7 +813,7 @@ public class WebPageParser extends Parser {
 				}
 			}
 
-			// src/WebPage.g:389:52: ( NL )?
+			// src/WebPage.g:405:52: ( NL )?
 			int alt10=2;
 			int LA10_0 = input.LA(1);
 			if ( (LA10_0==NL) ) {
@@ -805,7 +821,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt10) {
 				case 1 :
-					// src/WebPage.g:389:52: NL
+					// src/WebPage.g:405:52: NL
 					{
 					match(input,NL,FOLLOW_NL_in_seccion282); 
 					}
@@ -837,7 +853,7 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "imagenList"
-	// src/WebPage.g:401:1: imagenList returns [String text] : first= IDENT (rest+= IDENT )* ;
+	// src/WebPage.g:417:1: imagenList returns [String text] : first= IDENT (rest+= IDENT )* ;
 	public final String imagenList() throws RecognitionException {
 		String text = null;
 
@@ -847,11 +863,11 @@ public class WebPageParser extends Parser {
 		List<Object> list_rest=null;
 
 		try {
-			// src/WebPage.g:403:5: (first= IDENT (rest+= IDENT )* )
-			// src/WebPage.g:403:7: first= IDENT (rest+= IDENT )*
+			// src/WebPage.g:419:5: (first= IDENT (rest+= IDENT )* )
+			// src/WebPage.g:419:7: first= IDENT (rest+= IDENT )*
 			{
 			first=(Token)match(input,IDENT,FOLLOW_IDENT_in_imagenList319); 
-			// src/WebPage.g:403:19: (rest+= IDENT )*
+			// src/WebPage.g:419:19: (rest+= IDENT )*
 			loop11:
 			while (true) {
 				int alt11=2;
@@ -866,7 +882,7 @@ public class WebPageParser extends Parser {
 
 				switch (alt11) {
 				case 1 :
-					// src/WebPage.g:403:21: rest+= IDENT
+					// src/WebPage.g:419:21: rest+= IDENT
 					{
 					rest=(Token)match(input,IDENT,FOLLOW_IDENT_in_imagenList325); 
 					if (list_rest==null) list_rest=new ArrayList<Object>();
@@ -910,19 +926,19 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "atributo"
-	// src/WebPage.g:421:1: atributo : key= IDENT ':' val= STRING ( NL )? ;
+	// src/WebPage.g:437:1: atributo : key= IDENT ':' val= STRING ( NL )? ;
 	public final void atributo() throws RecognitionException {
 		Token key=null;
 		Token val=null;
 
 		try {
-			// src/WebPage.g:422:5: (key= IDENT ':' val= STRING ( NL )? )
-			// src/WebPage.g:422:7: key= IDENT ':' val= STRING ( NL )?
+			// src/WebPage.g:438:5: (key= IDENT ':' val= STRING ( NL )? )
+			// src/WebPage.g:438:7: key= IDENT ':' val= STRING ( NL )?
 			{
 			key=(Token)match(input,IDENT,FOLLOW_IDENT_in_atributo357); 
 			match(input,9,FOLLOW_9_in_atributo359); 
 			val=(Token)match(input,STRING,FOLLOW_STRING_in_atributo363); 
-			// src/WebPage.g:422:32: ( NL )?
+			// src/WebPage.g:438:32: ( NL )?
 			int alt12=2;
 			int LA12_0 = input.LA(1);
 			if ( (LA12_0==NL) ) {
@@ -930,7 +946,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt12) {
 				case 1 :
-					// src/WebPage.g:422:32: NL
+					// src/WebPage.g:438:32: NL
 					{
 					match(input,NL,FOLLOW_NL_in_atributo365); 
 					}
@@ -960,7 +976,7 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "texto"
-	// src/WebPage.g:428:1: texto : 'texto' s= STRING ( 'estilo' st= STRING )? ( NL )? ;
+	// src/WebPage.g:444:1: texto : 'texto' s= STRING ( 'estilo' st= STRING )? ( NL )? ;
 	public final WebPageParser.texto_return texto() throws RecognitionException {
 		WebPageParser.texto_return retval = new WebPageParser.texto_return();
 		retval.start = input.LT(1);
@@ -969,12 +985,12 @@ public class WebPageParser extends Parser {
 		Token st=null;
 
 		try {
-			// src/WebPage.g:429:5: ( 'texto' s= STRING ( 'estilo' st= STRING )? ( NL )? )
-			// src/WebPage.g:429:7: 'texto' s= STRING ( 'estilo' st= STRING )? ( NL )?
+			// src/WebPage.g:445:5: ( 'texto' s= STRING ( 'estilo' st= STRING )? ( NL )? )
+			// src/WebPage.g:445:7: 'texto' s= STRING ( 'estilo' st= STRING )? ( NL )?
 			{
 			match(input,26,FOLLOW_26_in_texto391); 
 			s=(Token)match(input,STRING,FOLLOW_STRING_in_texto395); 
-			// src/WebPage.g:429:24: ( 'estilo' st= STRING )?
+			// src/WebPage.g:445:24: ( 'estilo' st= STRING )?
 			int alt13=2;
 			int LA13_0 = input.LA(1);
 			if ( (LA13_0==15) ) {
@@ -982,7 +998,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt13) {
 				case 1 :
-					// src/WebPage.g:429:26: 'estilo' st= STRING
+					// src/WebPage.g:445:26: 'estilo' st= STRING
 					{
 					match(input,15,FOLLOW_15_in_texto399); 
 					st=(Token)match(input,STRING,FOLLOW_STRING_in_texto403); 
@@ -991,7 +1007,7 @@ public class WebPageParser extends Parser {
 
 			}
 
-			// src/WebPage.g:429:48: ( NL )?
+			// src/WebPage.g:445:48: ( NL )?
 			int alt14=2;
 			int LA14_0 = input.LA(1);
 			if ( (LA14_0==NL) ) {
@@ -999,7 +1015,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt14) {
 				case 1 :
-					// src/WebPage.g:429:48: NL
+					// src/WebPage.g:445:48: NL
 					{
 					match(input,NL,FOLLOW_NL_in_texto408); 
 					}
@@ -1032,17 +1048,17 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "crud_block"
-	// src/WebPage.g:442:1: crud_block : 'crud' 'inicio' ( NL )? 'bdd' db= IDENT ( NL )? ( tabla_def )+ 'crud' 'fin' ( NL )? ;
+	// src/WebPage.g:458:1: crud_block : 'crud' 'inicio' ( NL )? 'bdd' db= IDENT ( NL )? ( tabla_def )+ 'crud' 'fin' ( NL )? ;
 	public final void crud_block() throws RecognitionException {
 		Token db=null;
 
 		try {
-			// src/WebPage.g:443:5: ( 'crud' 'inicio' ( NL )? 'bdd' db= IDENT ( NL )? ( tabla_def )+ 'crud' 'fin' ( NL )? )
-			// src/WebPage.g:443:7: 'crud' 'inicio' ( NL )? 'bdd' db= IDENT ( NL )? ( tabla_def )+ 'crud' 'fin' ( NL )?
+			// src/WebPage.g:459:5: ( 'crud' 'inicio' ( NL )? 'bdd' db= IDENT ( NL )? ( tabla_def )+ 'crud' 'fin' ( NL )? )
+			// src/WebPage.g:459:7: 'crud' 'inicio' ( NL )? 'bdd' db= IDENT ( NL )? ( tabla_def )+ 'crud' 'fin' ( NL )?
 			{
 			match(input,13,FOLLOW_13_in_crud_block437); 
 			match(input,18,FOLLOW_18_in_crud_block439); 
-			// src/WebPage.g:443:23: ( NL )?
+			// src/WebPage.g:459:23: ( NL )?
 			int alt15=2;
 			int LA15_0 = input.LA(1);
 			if ( (LA15_0==NL) ) {
@@ -1050,7 +1066,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt15) {
 				case 1 :
-					// src/WebPage.g:443:23: NL
+					// src/WebPage.g:459:23: NL
 					{
 					match(input,NL,FOLLOW_NL_in_crud_block441); 
 					}
@@ -1060,7 +1076,7 @@ public class WebPageParser extends Parser {
 
 			match(input,11,FOLLOW_11_in_crud_block452); 
 			db=(Token)match(input,IDENT,FOLLOW_IDENT_in_crud_block456); 
-			// src/WebPage.g:444:24: ( NL )?
+			// src/WebPage.g:460:24: ( NL )?
 			int alt16=2;
 			int LA16_0 = input.LA(1);
 			if ( (LA16_0==NL) ) {
@@ -1068,7 +1084,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt16) {
 				case 1 :
-					// src/WebPage.g:444:24: NL
+					// src/WebPage.g:460:24: NL
 					{
 					match(input,NL,FOLLOW_NL_in_crud_block458); 
 					}
@@ -1079,7 +1095,7 @@ public class WebPageParser extends Parser {
 
 			          currentCrudDB = db.getText();
 			        
-			// src/WebPage.g:448:13: ( tabla_def )+
+			// src/WebPage.g:464:13: ( tabla_def )+
 			int cnt17=0;
 			loop17:
 			while (true) {
@@ -1091,7 +1107,7 @@ public class WebPageParser extends Parser {
 
 				switch (alt17) {
 				case 1 :
-					// src/WebPage.g:448:15: tabla_def
+					// src/WebPage.g:464:15: tabla_def
 					{
 					pushFollow(FOLLOW_tabla_def_in_crud_block485);
 					tabla_def();
@@ -1110,7 +1126,7 @@ public class WebPageParser extends Parser {
 
 			match(input,13,FOLLOW_13_in_crud_block496); 
 			match(input,16,FOLLOW_16_in_crud_block498); 
-			// src/WebPage.g:449:20: ( NL )?
+			// src/WebPage.g:465:20: ( NL )?
 			int alt18=2;
 			int LA18_0 = input.LA(1);
 			if ( (LA18_0==NL) ) {
@@ -1118,7 +1134,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt18) {
 				case 1 :
-					// src/WebPage.g:449:20: NL
+					// src/WebPage.g:465:20: NL
 					{
 					match(input,NL,FOLLOW_NL_in_crud_block500); 
 					}
@@ -1146,17 +1162,17 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "campo"
-	// src/WebPage.g:459:1: campo : 'campo' name= IDENT ( NL )? ;
+	// src/WebPage.g:475:1: campo : 'campo' name= IDENT ( NL )? ;
 	public final void campo() throws RecognitionException {
 		Token name=null;
 
 		try {
-			// src/WebPage.g:460:5: ( 'campo' name= IDENT ( NL )? )
-			// src/WebPage.g:460:7: 'campo' name= IDENT ( NL )?
+			// src/WebPage.g:476:5: ( 'campo' name= IDENT ( NL )? )
+			// src/WebPage.g:476:7: 'campo' name= IDENT ( NL )?
 			{
 			match(input,12,FOLLOW_12_in_campo529); 
 			name=(Token)match(input,IDENT,FOLLOW_IDENT_in_campo533); 
-			// src/WebPage.g:460:26: ( NL )?
+			// src/WebPage.g:476:26: ( NL )?
 			int alt19=2;
 			int LA19_0 = input.LA(1);
 			if ( (LA19_0==NL) ) {
@@ -1164,7 +1180,7 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt19) {
 				case 1 :
-					// src/WebPage.g:460:26: NL
+					// src/WebPage.g:476:26: NL
 					{
 					match(input,NL,FOLLOW_NL_in_campo535); 
 					}
@@ -1191,17 +1207,17 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "tabla_def"
-	// src/WebPage.g:466:1: tabla_def : 'tabla' tab= IDENT ( NL )? ( campo )+ 'fintabla' ( NL )? ;
+	// src/WebPage.g:482:2: tabla_def : 'tabla' tab= IDENT ( NL )? ( campo )+ 'fintabla' ( NL )? ;
 	public final void tabla_def() throws RecognitionException {
 		Token tab=null;
 
 		try {
-			// src/WebPage.g:467:5: ( 'tabla' tab= IDENT ( NL )? ( campo )+ 'fintabla' ( NL )? )
-			// src/WebPage.g:467:7: 'tabla' tab= IDENT ( NL )? ( campo )+ 'fintabla' ( NL )?
+			// src/WebPage.g:483:5: ( 'tabla' tab= IDENT ( NL )? ( campo )+ 'fintabla' ( NL )? )
+			// src/WebPage.g:483:7: 'tabla' tab= IDENT ( NL )? ( campo )+ 'fintabla' ( NL )?
 			{
-			match(input,25,FOLLOW_25_in_tabla_def561); 
-			tab=(Token)match(input,IDENT,FOLLOW_IDENT_in_tabla_def565); 
-			// src/WebPage.g:467:25: ( NL )?
+			match(input,25,FOLLOW_25_in_tabla_def562); 
+			tab=(Token)match(input,IDENT,FOLLOW_IDENT_in_tabla_def566); 
+			// src/WebPage.g:483:25: ( NL )?
 			int alt20=2;
 			int LA20_0 = input.LA(1);
 			if ( (LA20_0==NL) ) {
@@ -1209,15 +1225,15 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt20) {
 				case 1 :
-					// src/WebPage.g:467:25: NL
+					// src/WebPage.g:483:25: NL
 					{
-					match(input,NL,FOLLOW_NL_in_tabla_def567); 
+					match(input,NL,FOLLOW_NL_in_tabla_def568); 
 					}
 					break;
 
 			}
 
-			// src/WebPage.g:468:9: ( campo )+
+			// src/WebPage.g:484:9: ( campo )+
 			int cnt21=0;
 			loop21:
 			while (true) {
@@ -1229,9 +1245,9 @@ public class WebPageParser extends Parser {
 
 				switch (alt21) {
 				case 1 :
-					// src/WebPage.g:468:10: campo
+					// src/WebPage.g:484:10: campo
 					{
-					pushFollow(FOLLOW_campo_in_tabla_def579);
+					pushFollow(FOLLOW_campo_in_tabla_def580);
 					campo();
 					state._fsp--;
 
@@ -1246,8 +1262,8 @@ public class WebPageParser extends Parser {
 				cnt21++;
 			}
 
-			match(input,17,FOLLOW_17_in_tabla_def589); 
-			// src/WebPage.g:469:18: ( NL )?
+			match(input,17,FOLLOW_17_in_tabla_def590); 
+			// src/WebPage.g:485:18: ( NL )?
 			int alt22=2;
 			int LA22_0 = input.LA(1);
 			if ( (LA22_0==NL) ) {
@@ -1255,9 +1271,9 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt22) {
 				case 1 :
-					// src/WebPage.g:469:18: NL
+					// src/WebPage.g:485:18: NL
 					{
-					match(input,NL,FOLLOW_NL_in_tabla_def591); 
+					match(input,NL,FOLLOW_NL_in_tabla_def592); 
 					}
 					break;
 
@@ -1276,8 +1292,41 @@ public class WebPageParser extends Parser {
 			          html.append("<h2>Tabla: " + escapeHtml(def.table) + "</h2>\n");
 			          html.append("<iframe src=\"read_" + def.table + ".php\" ");
 			          html.append("style=\"width:600px; height:300px; border:none;\"></iframe>\n");
+			          
+			                    // Formulario agregar
+			          html.append("<h3>Agregar registro</h3>\n");
+			            html.append("<form method=\"post\" action=\"create_" + escapeHtml(def.table) + ".php\" onsubmit=\"setTimeout(function(){ window.location.href='http://localhost/WebLang-Compilator/output.html'; }, 100);\">\n");
+			          for (String f : def.fields) {
+			              html.append("<label for=\"" + escapeHtml(f) + "\">" + escapeHtml(f) + ":</label>\n");
+			              html.append("<input type=\"text\" name=\"" + escapeHtml(f) + "\" id=\"" + escapeHtml(f) + "\" required />\n<br/>\n");
+			          }
+			          html.append("<button type=\"submit\">Agregar</button>\n");
+			          html.append("</form>\n");
+
+			          // Formulario eliminar
+			          html.append("<h3>Eliminar registro</h3>\n");
+			          html.append("<form method=\"get\" action=\"delete_" + escapeHtml(def.table) + ".php\">\n");
+			          html.append("<label for=\"id\">ID del registro:</label>\n");
+			          html.append("<input type=\"text\" name=\"id\" id=\"id\" required />\n<br/>\n");
+			          html.append("<button type=\"submit\">Eliminar</button>\n");
+			          html.append("</form>\n");
+
+			          // Formulario editar
+			          html.append("<h3>Editar registro</h3>\n");
+			          html.append("<form method=\"post\" action=\"update_" + escapeHtml(def.table) + ".php\">\n");
+			          html.append("<label for=\"id\">ID del registro:</label>\n");
+			          html.append("<input type=\"text\" name=\"id\" id=\"id\" required />\n<br/>\n");
+			          for (String f : def.fields) {
+			              html.append("<label for=\"" + escapeHtml(f) + "\">" + escapeHtml(f) + ":</label>\n");
+			              html.append("<input type=\"text\" name=\"" + escapeHtml(f) + "\" id=\"" + escapeHtml(f) + "\" />\n<br/>\n");
+			          }
+			          html.append("<button type=\"submit\">Actualizar</button>\n");
+			          html.append("</form>\n");
+
 			          html.append("</section>\n");
 
+			          // Limpiar lista de campos después de generar
+			          crudFields.clear();
 			      
 			}
 
@@ -1295,15 +1344,15 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "estilos"
-	// src/WebPage.g:492:1: estilos : 'css' 'inicio' ( NL )? ( regla )+ 'css' 'fin' ( NL )? ;
+	// src/WebPage.g:540:1: estilos : 'css' 'inicio' ( NL )? ( regla )+ 'css' 'fin' ( NL )? ;
 	public final void estilos() throws RecognitionException {
 		try {
-			// src/WebPage.g:493:5: ( 'css' 'inicio' ( NL )? ( regla )+ 'css' 'fin' ( NL )? )
-			// src/WebPage.g:493:7: 'css' 'inicio' ( NL )? ( regla )+ 'css' 'fin' ( NL )?
+			// src/WebPage.g:541:5: ( 'css' 'inicio' ( NL )? ( regla )+ 'css' 'fin' ( NL )? )
+			// src/WebPage.g:541:7: 'css' 'inicio' ( NL )? ( regla )+ 'css' 'fin' ( NL )?
 			{
-			match(input,14,FOLLOW_14_in_estilos620); 
-			match(input,18,FOLLOW_18_in_estilos622); 
-			// src/WebPage.g:493:22: ( NL )?
+			match(input,14,FOLLOW_14_in_estilos616); 
+			match(input,18,FOLLOW_18_in_estilos618); 
+			// src/WebPage.g:541:22: ( NL )?
 			int alt23=2;
 			int LA23_0 = input.LA(1);
 			if ( (LA23_0==NL) ) {
@@ -1311,15 +1360,15 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt23) {
 				case 1 :
-					// src/WebPage.g:493:22: NL
+					// src/WebPage.g:541:22: NL
 					{
-					match(input,NL,FOLLOW_NL_in_estilos624); 
+					match(input,NL,FOLLOW_NL_in_estilos620); 
 					}
 					break;
 
 			}
 
-			// src/WebPage.g:493:26: ( regla )+
+			// src/WebPage.g:541:26: ( regla )+
 			int cnt24=0;
 			loop24:
 			while (true) {
@@ -1331,9 +1380,9 @@ public class WebPageParser extends Parser {
 
 				switch (alt24) {
 				case 1 :
-					// src/WebPage.g:493:26: regla
+					// src/WebPage.g:541:26: regla
 					{
-					pushFollow(FOLLOW_regla_in_estilos627);
+					pushFollow(FOLLOW_regla_in_estilos623);
 					regla();
 					state._fsp--;
 
@@ -1348,9 +1397,9 @@ public class WebPageParser extends Parser {
 				cnt24++;
 			}
 
-			match(input,14,FOLLOW_14_in_estilos630); 
-			match(input,16,FOLLOW_16_in_estilos632); 
-			// src/WebPage.g:493:45: ( NL )?
+			match(input,14,FOLLOW_14_in_estilos626); 
+			match(input,16,FOLLOW_16_in_estilos628); 
+			// src/WebPage.g:541:45: ( NL )?
 			int alt25=2;
 			int LA25_0 = input.LA(1);
 			if ( (LA25_0==NL) ) {
@@ -1358,9 +1407,9 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt25) {
 				case 1 :
-					// src/WebPage.g:493:45: NL
+					// src/WebPage.g:541:45: NL
 					{
-					match(input,NL,FOLLOW_NL_in_estilos634); 
+					match(input,NL,FOLLOW_NL_in_estilos630); 
 					}
 					break;
 
@@ -1388,18 +1437,18 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "regla"
-	// src/WebPage.g:503:1: regla : selector= IDENT '{' ( NL )? (p1= propiedad )* '}' ( NL )? ;
+	// src/WebPage.g:551:1: regla : selector= IDENT '{' ( NL )? (p1= propiedad )* '}' ( NL )? ;
 	public final void regla() throws RecognitionException {
 		Token selector=null;
 		String p1 =null;
 
 		try {
-			// src/WebPage.g:504:5: (selector= IDENT '{' ( NL )? (p1= propiedad )* '}' ( NL )? )
-			// src/WebPage.g:504:7: selector= IDENT '{' ( NL )? (p1= propiedad )* '}' ( NL )?
+			// src/WebPage.g:552:5: (selector= IDENT '{' ( NL )? (p1= propiedad )* '}' ( NL )? )
+			// src/WebPage.g:552:7: selector= IDENT '{' ( NL )? (p1= propiedad )* '}' ( NL )?
 			{
-			selector=(Token)match(input,IDENT,FOLLOW_IDENT_in_regla663); 
-			match(input,28,FOLLOW_28_in_regla665); 
-			// src/WebPage.g:504:26: ( NL )?
+			selector=(Token)match(input,IDENT,FOLLOW_IDENT_in_regla659); 
+			match(input,28,FOLLOW_28_in_regla661); 
+			// src/WebPage.g:552:26: ( NL )?
 			int alt26=2;
 			int LA26_0 = input.LA(1);
 			if ( (LA26_0==NL) ) {
@@ -1407,9 +1456,9 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt26) {
 				case 1 :
-					// src/WebPage.g:504:26: NL
+					// src/WebPage.g:552:26: NL
 					{
-					match(input,NL,FOLLOW_NL_in_regla667); 
+					match(input,NL,FOLLOW_NL_in_regla663); 
 					}
 					break;
 
@@ -1418,7 +1467,7 @@ public class WebPageParser extends Parser {
 			//if this does not work i don't know how to fix this | ayuda
 			            java.util.List<String> props = new java.util.ArrayList<String>();
 			        
-			// src/WebPage.g:508:9: (p1= propiedad )*
+			// src/WebPage.g:556:9: (p1= propiedad )*
 			loop27:
 			while (true) {
 				int alt27=2;
@@ -1429,9 +1478,9 @@ public class WebPageParser extends Parser {
 
 				switch (alt27) {
 				case 1 :
-					// src/WebPage.g:508:10: p1= propiedad
+					// src/WebPage.g:556:10: p1= propiedad
 					{
-					pushFollow(FOLLOW_propiedad_in_regla691);
+					pushFollow(FOLLOW_propiedad_in_regla687);
 					p1=propiedad();
 					state._fsp--;
 
@@ -1444,8 +1493,8 @@ public class WebPageParser extends Parser {
 				}
 			}
 
-			match(input,29,FOLLOW_29_in_regla703); 
-			// src/WebPage.g:509:11: ( NL )?
+			match(input,29,FOLLOW_29_in_regla699); 
+			// src/WebPage.g:557:11: ( NL )?
 			int alt28=2;
 			int LA28_0 = input.LA(1);
 			if ( (LA28_0==NL) ) {
@@ -1453,9 +1502,9 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt28) {
 				case 1 :
-					// src/WebPage.g:509:11: NL
+					// src/WebPage.g:557:11: NL
 					{
-					match(input,NL,FOLLOW_NL_in_regla705); 
+					match(input,NL,FOLLOW_NL_in_regla701); 
 					}
 					break;
 
@@ -1484,7 +1533,7 @@ public class WebPageParser extends Parser {
 
 
 	// $ANTLR start "propiedad"
-	// src/WebPage.g:522:1: propiedad returns [String line] : pname= IDENT ':' pval= ( IDENT | STRING ) ';' ( NL )? ;
+	// src/WebPage.g:570:1: propiedad returns [String line] : pname= IDENT ':' pval= ( IDENT | STRING ) ';' ( NL )? ;
 	public final String propiedad() throws RecognitionException {
 		String line = null;
 
@@ -1493,11 +1542,11 @@ public class WebPageParser extends Parser {
 		Token pval=null;
 
 		try {
-			// src/WebPage.g:524:5: (pname= IDENT ':' pval= ( IDENT | STRING ) ';' ( NL )? )
-			// src/WebPage.g:524:7: pname= IDENT ':' pval= ( IDENT | STRING ) ';' ( NL )?
+			// src/WebPage.g:572:5: (pname= IDENT ':' pval= ( IDENT | STRING ) ';' ( NL )? )
+			// src/WebPage.g:572:7: pname= IDENT ':' pval= ( IDENT | STRING ) ';' ( NL )?
 			{
-			pname=(Token)match(input,IDENT,FOLLOW_IDENT_in_propiedad745); 
-			match(input,9,FOLLOW_9_in_propiedad747); 
+			pname=(Token)match(input,IDENT,FOLLOW_IDENT_in_propiedad741); 
+			match(input,9,FOLLOW_9_in_propiedad743); 
 			pval=input.LT(1);
 			if ( input.LA(1)==IDENT||input.LA(1)==STRING ) {
 				input.consume();
@@ -1507,8 +1556,8 @@ public class WebPageParser extends Parser {
 				MismatchedSetException mse = new MismatchedSetException(null,input);
 				throw mse;
 			}
-			match(input,10,FOLLOW_10_in_propiedad757); 
-			// src/WebPage.g:524:47: ( NL )?
+			match(input,10,FOLLOW_10_in_propiedad753); 
+			// src/WebPage.g:572:47: ( NL )?
 			int alt29=2;
 			int LA29_0 = input.LA(1);
 			if ( (LA29_0==NL) ) {
@@ -1516,9 +1565,9 @@ public class WebPageParser extends Parser {
 			}
 			switch (alt29) {
 				case 1 :
-					// src/WebPage.g:524:47: NL
+					// src/WebPage.g:572:47: NL
 					{
-					match(input,NL,FOLLOW_NL_in_propiedad759); 
+					match(input,NL,FOLLOW_NL_in_propiedad755); 
 					}
 					break;
 
@@ -1601,28 +1650,28 @@ public class WebPageParser extends Parser {
 	public static final BitSet FOLLOW_12_in_campo529 = new BitSet(new long[]{0x0000000000000010L});
 	public static final BitSet FOLLOW_IDENT_in_campo533 = new BitSet(new long[]{0x0000000000000022L});
 	public static final BitSet FOLLOW_NL_in_campo535 = new BitSet(new long[]{0x0000000000000002L});
-	public static final BitSet FOLLOW_25_in_tabla_def561 = new BitSet(new long[]{0x0000000000000010L});
-	public static final BitSet FOLLOW_IDENT_in_tabla_def565 = new BitSet(new long[]{0x0000000000001020L});
-	public static final BitSet FOLLOW_NL_in_tabla_def567 = new BitSet(new long[]{0x0000000000001000L});
-	public static final BitSet FOLLOW_campo_in_tabla_def579 = new BitSet(new long[]{0x0000000000021000L});
-	public static final BitSet FOLLOW_17_in_tabla_def589 = new BitSet(new long[]{0x0000000000000022L});
-	public static final BitSet FOLLOW_NL_in_tabla_def591 = new BitSet(new long[]{0x0000000000000002L});
-	public static final BitSet FOLLOW_14_in_estilos620 = new BitSet(new long[]{0x0000000000040000L});
-	public static final BitSet FOLLOW_18_in_estilos622 = new BitSet(new long[]{0x0000000000000030L});
-	public static final BitSet FOLLOW_NL_in_estilos624 = new BitSet(new long[]{0x0000000000000010L});
-	public static final BitSet FOLLOW_regla_in_estilos627 = new BitSet(new long[]{0x0000000000004010L});
-	public static final BitSet FOLLOW_14_in_estilos630 = new BitSet(new long[]{0x0000000000010000L});
-	public static final BitSet FOLLOW_16_in_estilos632 = new BitSet(new long[]{0x0000000000000022L});
-	public static final BitSet FOLLOW_NL_in_estilos634 = new BitSet(new long[]{0x0000000000000002L});
-	public static final BitSet FOLLOW_IDENT_in_regla663 = new BitSet(new long[]{0x0000000010000000L});
-	public static final BitSet FOLLOW_28_in_regla665 = new BitSet(new long[]{0x0000000020000030L});
-	public static final BitSet FOLLOW_NL_in_regla667 = new BitSet(new long[]{0x0000000020000010L});
-	public static final BitSet FOLLOW_propiedad_in_regla691 = new BitSet(new long[]{0x0000000020000010L});
-	public static final BitSet FOLLOW_29_in_regla703 = new BitSet(new long[]{0x0000000000000022L});
-	public static final BitSet FOLLOW_NL_in_regla705 = new BitSet(new long[]{0x0000000000000002L});
-	public static final BitSet FOLLOW_IDENT_in_propiedad745 = new BitSet(new long[]{0x0000000000000200L});
-	public static final BitSet FOLLOW_9_in_propiedad747 = new BitSet(new long[]{0x0000000000000090L});
-	public static final BitSet FOLLOW_set_in_propiedad751 = new BitSet(new long[]{0x0000000000000400L});
-	public static final BitSet FOLLOW_10_in_propiedad757 = new BitSet(new long[]{0x0000000000000022L});
-	public static final BitSet FOLLOW_NL_in_propiedad759 = new BitSet(new long[]{0x0000000000000002L});
+	public static final BitSet FOLLOW_25_in_tabla_def562 = new BitSet(new long[]{0x0000000000000010L});
+	public static final BitSet FOLLOW_IDENT_in_tabla_def566 = new BitSet(new long[]{0x0000000000001020L});
+	public static final BitSet FOLLOW_NL_in_tabla_def568 = new BitSet(new long[]{0x0000000000001000L});
+	public static final BitSet FOLLOW_campo_in_tabla_def580 = new BitSet(new long[]{0x0000000000021000L});
+	public static final BitSet FOLLOW_17_in_tabla_def590 = new BitSet(new long[]{0x0000000000000022L});
+	public static final BitSet FOLLOW_NL_in_tabla_def592 = new BitSet(new long[]{0x0000000000000002L});
+	public static final BitSet FOLLOW_14_in_estilos616 = new BitSet(new long[]{0x0000000000040000L});
+	public static final BitSet FOLLOW_18_in_estilos618 = new BitSet(new long[]{0x0000000000000030L});
+	public static final BitSet FOLLOW_NL_in_estilos620 = new BitSet(new long[]{0x0000000000000010L});
+	public static final BitSet FOLLOW_regla_in_estilos623 = new BitSet(new long[]{0x0000000000004010L});
+	public static final BitSet FOLLOW_14_in_estilos626 = new BitSet(new long[]{0x0000000000010000L});
+	public static final BitSet FOLLOW_16_in_estilos628 = new BitSet(new long[]{0x0000000000000022L});
+	public static final BitSet FOLLOW_NL_in_estilos630 = new BitSet(new long[]{0x0000000000000002L});
+	public static final BitSet FOLLOW_IDENT_in_regla659 = new BitSet(new long[]{0x0000000010000000L});
+	public static final BitSet FOLLOW_28_in_regla661 = new BitSet(new long[]{0x0000000020000030L});
+	public static final BitSet FOLLOW_NL_in_regla663 = new BitSet(new long[]{0x0000000020000010L});
+	public static final BitSet FOLLOW_propiedad_in_regla687 = new BitSet(new long[]{0x0000000020000010L});
+	public static final BitSet FOLLOW_29_in_regla699 = new BitSet(new long[]{0x0000000000000022L});
+	public static final BitSet FOLLOW_NL_in_regla701 = new BitSet(new long[]{0x0000000000000002L});
+	public static final BitSet FOLLOW_IDENT_in_propiedad741 = new BitSet(new long[]{0x0000000000000200L});
+	public static final BitSet FOLLOW_9_in_propiedad743 = new BitSet(new long[]{0x0000000000000090L});
+	public static final BitSet FOLLOW_set_in_propiedad747 = new BitSet(new long[]{0x0000000000000400L});
+	public static final BitSet FOLLOW_10_in_propiedad753 = new BitSet(new long[]{0x0000000000000022L});
+	public static final BitSet FOLLOW_NL_in_propiedad755 = new BitSet(new long[]{0x0000000000000002L});
 }

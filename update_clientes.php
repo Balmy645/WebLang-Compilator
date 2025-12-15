@@ -2,13 +2,13 @@
 include 'db.php';
 $id = $_POST['id'];
 $nombre = $_POST['nombre'];
-$email = $_POST['email'];
 $telefono = $_POST['telefono'];
-$sql = "UPDATE  SET nombre=?, email=?, telefono=? WHERE id=?";
+$edad = $_POST['edad'];
+$sql = "UPDATE clientes SET nombre=?, telefono=?, edad=? WHERE id=?";
 $stmt = $pdo->prepare($sql);
 $stmt->bindValue(1, $nombre);
-$stmt->bindValue(2, $email);
-$stmt->bindValue(3, $telefono);
+$stmt->bindValue(2, $telefono);
+$stmt->bindValue(3, $edad);
 $stmt->bindValue(4, $id);
 $stmt->execute();
 echo "Actualizado";

@@ -1,24 +1,19 @@
-CREATE DATABASE IF NOT EXISTS tiendaDB;
-USE tiendaDB;
+CREATE DATABASE IF NOT EXISTS empresa;
+USE empresa;
 
-CREATE TABLE productos (
+CREATE TABLE materiaPrima (
   id SERIAL PRIMARY KEY,
   nombre VARCHAR(255),
-  precio VARCHAR(255),
-  stock VARCHAR(255)
+  tipo VARCHAR(255),
+  composicion VARCHAR(255),
+  categoria VARCHAR(255)
 );
 
-CREATE TABLE clientes (
+CREATE TABLE empleados (
   id SERIAL PRIMARY KEY,
   nombre VARCHAR(255),
-  email VARCHAR(255),
-  telefono VARCHAR(255)
-);
-
-CREATE TABLE ventas (
-  id SERIAL PRIMARY KEY,
-  producto_id VARCHAR(255),
-  cliente_id VARCHAR(255),
-  total VARCHAR(255)
+  tipo VARCHAR(255),
+  composicion VARCHAR(255),
+  categoria VARCHAR(255)
 );
 

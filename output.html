@@ -7,29 +7,114 @@
 </head>
 <body>
 <link rel="stylesheet" href="styles.css">
-<h1 style="color: darkblue; text-align: center;">Sistema de Tienda</h1>
+<h1 style="text-align:center; color:#1a73e8; font-family: 'Segoe UI', Tahoma, sans-serif; margin-top:18px;">Tienda de Zapatos Deportivos</h1>
 <nav><ul><li>Inicio</li><li>Productos</li><li>Contacto</li></ul></nav>
-<p style="font-size: 18px;">Bienvenido al sistema de gestión de la tienda</p>
-<hr/>
-<p><strong>descripcion:</strong> Sistema CRUD generado automáticamente</p>
-<p><strong>autor:</strong> Equipo de Desarrollo</p>
+<p><strong>ubicacion:</strong> Av. Moda Sport 250</p>
+<p><strong>telefono:</strong> 55-4444-9999</p>
 <section id="portada">
-<img src="logo.png" alt="logo.png"/>
-<img src="banner.jpg" alt="banner.jpg"/>
+<img src="foto4.jpg" alt="foto4.jpg"/>
+<img src="foto5.jpg" alt="foto5.jpg"/>
+<img src="foto6.jpg" alt="foto6.jpg"/>
+</section>
+<p style="max-width:900px; margin:16px auto; font-size:18px; line-height:1.5;">Bienvenido a SportStep — tu tienda de zapatos deportivos. Encuentra modelos para correr, entrenar, caminar y vestir con comodidad y estilo.</p>
+<hr/>
+<p><strong>horarios:</strong> Lun-Dom 10:00-20:00</p>
+<p><strong>ofertas:</strong> Hasta 30% de descuento en modelos seleccionados</p>
+<section id="catalogo">
+</section>
+<p style="max-width:900px; margin:8px auto;">Contamos con una gran variedad de calzado deportivo para hombre y mujer: running, basketball, training y lifestyle.</p>
+<section class="crud">
+<h2>Tabla: materiaPrima</h2>
+<iframe src="read_materiaPrima.php" style="width:600px; height:300px; border:none;"></iframe>
+<h3>Agregar registro</h3>
+<form method="post" action="create_materiaPrima.php" onsubmit="setTimeout(function(){ window.location.href='http://localhost/WebLang-Compilator/output.html'; }, 100);">
+<label for="nombre">nombre:</label>
+<input type="text" name="nombre" id="nombre" required />
+<br/>
+<label for="tipo">tipo:</label>
+<input type="text" name="tipo" id="tipo" required />
+<br/>
+<label for="composicion">composicion:</label>
+<input type="text" name="composicion" id="composicion" required />
+<br/>
+<label for="categoria">categoria:</label>
+<input type="text" name="categoria" id="categoria" required />
+<br/>
+<button type="submit">Agregar</button>
+</form>
+<h3>Eliminar registro</h3>
+<form method="get" action="delete_materiaPrima.php">
+<label for="id">ID del registro:</label>
+<input type="text" name="id" id="id" required />
+<br/>
+<button type="submit">Eliminar</button>
+</form>
+<h3>Editar registro</h3>
+<form method="post" action="update_materiaPrima.php">
+<label for="id">ID del registro:</label>
+<input type="text" name="id" id="id" required />
+<br/>
+<label for="nombre">nombre:</label>
+<input type="text" name="nombre" id="nombre" />
+<br/>
+<label for="tipo">tipo:</label>
+<input type="text" name="tipo" id="tipo" />
+<br/>
+<label for="composicion">composicion:</label>
+<input type="text" name="composicion" id="composicion" />
+<br/>
+<label for="categoria">categoria:</label>
+<input type="text" name="categoria" id="categoria" />
+<br/>
+<button type="submit">Actualizar</button>
+</form>
 </section>
 <section class="crud">
-<h2>Tabla: productos</h2>
-<iframe src="read_productos.php" style="width:600px; height:300px; border:none;"></iframe>
+<h2>Tabla: empleados</h2>
+<iframe src="read_empleados.php" style="width:600px; height:300px; border:none;"></iframe>
+<h3>Agregar registro</h3>
+<form method="post" action="create_empleados.php" onsubmit="setTimeout(function(){ window.location.href='http://localhost/WebLang-Compilator/output.html'; }, 100);">
+<label for="nombre">nombre:</label>
+<input type="text" name="nombre" id="nombre" required />
+<br/>
+<label for="tipo">tipo:</label>
+<input type="text" name="tipo" id="tipo" required />
+<br/>
+<label for="composicion">composicion:</label>
+<input type="text" name="composicion" id="composicion" required />
+<br/>
+<label for="categoria">categoria:</label>
+<input type="text" name="categoria" id="categoria" required />
+<br/>
+<button type="submit">Agregar</button>
+</form>
+<h3>Eliminar registro</h3>
+<form method="get" action="delete_empleados.php">
+<label for="id">ID del registro:</label>
+<input type="text" name="id" id="id" required />
+<br/>
+<button type="submit">Eliminar</button>
+</form>
+<h3>Editar registro</h3>
+<form method="post" action="update_empleados.php">
+<label for="id">ID del registro:</label>
+<input type="text" name="id" id="id" required />
+<br/>
+<label for="nombre">nombre:</label>
+<input type="text" name="nombre" id="nombre" />
+<br/>
+<label for="tipo">tipo:</label>
+<input type="text" name="tipo" id="tipo" />
+<br/>
+<label for="composicion">composicion:</label>
+<input type="text" name="composicion" id="composicion" />
+<br/>
+<label for="categoria">categoria:</label>
+<input type="text" name="categoria" id="categoria" />
+<br/>
+<button type="submit">Actualizar</button>
+</form>
 </section>
-<section class="crud">
-<h2>Tabla: clientes</h2>
-<iframe src="read_clientes.php" style="width:600px; height:300px; border:none;"></iframe>
-</section>
-<section class="crud">
-<h2>Tabla: ventas</h2>
-<iframe src="read_ventas.php" style="width:600px; height:300px; border:none;"></iframe>
-</section>
-<p style="font-style: italic;">Gracias por usar el sistema</p>
 
 </body>
 </html>

@@ -72,12 +72,26 @@ private void generateAllCRUD() {
 }
 
 private void generateCrudPHP(CrudDef def) throws Exception {
+        generateDBPHP(def);
     generateCreate(def);
     generateRead(def);
     generateUpdate(def);
     generateDelete(def);
 }
+private void generateDBPHP(CrudDef def) throws Exception {
 
+java.io.FileWriter db = new java.io.FileWriter("db.php");
+        db.write("<?php\n");
+        db.write("$" + "host = \"localhost\";\n");
+        db.write("$" + "db   = \"" + currentCrudDB + "\";\n");
+        db.write("$" + "user = \"root\";\n");
+        db.write("$" + "pass = \"\";\n");
+        db.write("$" + "pdo = new PDO(\"mysql:host="+"$"+"host;dbname="+"$"+"db\", "+"$"+"user, "+"$"+"pass);\n");
+        db.write("$" + "pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\n");
+        db.write("?>\n");
+        db.close();
+
+}
 
 //No longer in use
 private void generateSQLAndPHP() {
@@ -195,6 +209,8 @@ private void generateRead(CrudDef def) throws Exception {
 }
 
 
+
+
 //------------------------------------------
 //-----------UPDATE-------------------------
 //------------------------------------------
@@ -210,7 +226,7 @@ private void generateUpdate(CrudDef def) throws Exception {
 
     }
 
-    fw.write("$"+"sql = \"UPDATE " + crudTable + " SET ");
+    fw.write("$"+"sql = \"UPDATE " + def.table + " SET ");
 
     for (int i = 0; i < def.fields.size(); i++) {
         fw.write(def.fields.get(i) + "=?");
@@ -463,7 +479,7 @@ campo
       }
     ;
 //Se agregó table def para evitar error de generación de 1 php 
-tabla_def
+ tabla_def
     : 'tabla' tab=IDENT NL?
         (campo)+
       'fintabla' NL?
@@ -480,10 +496,42 @@ tabla_def
           html.append("<h2>Tabla: " + escapeHtml(def.table) + "</h2>\n");
           html.append("<iframe src=\"read_" + def.table + ".php\" ");
           html.append("style=\"width:600px; height:300px; border:none;\"></iframe>\n");
+          
+                    // Formulario agregar
+          html.append("<h3>Agregar registro</h3>\n");
+            html.append("<form method=\"post\" action=\"create_" + escapeHtml(def.table) + ".php\" onsubmit=\"setTimeout(function(){ window.location.href='http://localhost/WebLang-Compilator/output.html'; }, 100);\">\n");
+          for (String f : def.fields) {
+              html.append("<label for=\"" + escapeHtml(f) + "\">" + escapeHtml(f) + ":</label>\n");
+              html.append("<input type=\"text\" name=\"" + escapeHtml(f) + "\" id=\"" + escapeHtml(f) + "\" required />\n<br/>\n");
+          }
+          html.append("<button type=\"submit\">Agregar</button>\n");
+          html.append("</form>\n");
+
+          // Formulario eliminar
+          html.append("<h3>Eliminar registro</h3>\n");
+          html.append("<form method=\"get\" action=\"delete_" + escapeHtml(def.table) + ".php\">\n");
+          html.append("<label for=\"id\">ID del registro:</label>\n");
+          html.append("<input type=\"text\" name=\"id\" id=\"id\" required />\n<br/>\n");
+          html.append("<button type=\"submit\">Eliminar</button>\n");
+          html.append("</form>\n");
+
+          // Formulario editar
+          html.append("<h3>Editar registro</h3>\n");
+          html.append("<form method=\"post\" action=\"update_" + escapeHtml(def.table) + ".php\">\n");
+          html.append("<label for=\"id\">ID del registro:</label>\n");
+          html.append("<input type=\"text\" name=\"id\" id=\"id\" required />\n<br/>\n");
+          for (String f : def.fields) {
+              html.append("<label for=\"" + escapeHtml(f) + "\">" + escapeHtml(f) + ":</label>\n");
+              html.append("<input type=\"text\" name=\"" + escapeHtml(f) + "\" id=\"" + escapeHtml(f) + "\" />\n<br/>\n");
+          }
+          html.append("<button type=\"submit\">Actualizar</button>\n");
+          html.append("</form>\n");
+
           html.append("</section>\n");
 
-      }
-    ;
+          // Limpiar lista de campos después de generar
+          crudFields.clear();
+      };
 
 /* ---------------------------
    Bloque CSS
@@ -555,4 +603,3 @@ WS
 SL_COMMENT
     : '//' ~('\n'|'\r')* { $channel = HIDDEN; }
     ;
-
