@@ -166,13 +166,34 @@ private void generateRead(CrudDef def) throws Exception {
     FileWriter fw = new FileWriter("read_" + def.table + ".php");
 
     fw.write("<?php\ninclude 'db.php';\n");
+    fw.write("echo \"<table border='1'>\";\n");
+    fw.write("echo \"<tr>\";\n");
+
+    fw.write("echo \"<th>ID</th>\";\n");
+    for (String f : def.fields) {
+        fw.write("echo \"<th>" + f + "</th>\";\n");
+    }
+
+    fw.write("echo \"</tr>\";\n");
+
     fw.write("$"+"stmt = "+"$"+"pdo->query(\"SELECT * FROM " + def.table + "\");\n");
-    fw.write("while ("+"$"+"row = "+"$"+"stmt->fetch()) {\n");
-    fw.write("  print_r("+"$"+"row);\n");
-    fw.write("}\n?>");
+    fw.write("while ("+"$"+"row = "+"$"+"stmt->fetch(PDO::FETCH_ASSOC)) {\n");
+    fw.write("  echo \"<tr>\";\n");
+    fw.write("  echo \"<td>{"+"$"+"row['id']}</td>\";\n");
+
+    for (String f : def.fields) {
+        fw.write("  echo \"<td>{"+"$"+"row['" + f + "']}</td>\";\n");
+    }
+
+    fw.write("  echo \"</tr>\";\n");
+    fw.write("}\n");
+
+    fw.write("echo \"</table>\";\n");
+    fw.write("?>");
 
     fw.close();
 }
+
 
 //------------------------------------------
 //-----------UPDATE-------------------------
@@ -358,15 +379,7 @@ menu
       }
     ;
 
-texto
-    : 'texto' s=STRING ( 'estilo' st=STRING )? NL?
-      {
-         String content = strip($s.getText());
-         String styleAttr = "";
-         if ($st != null) styleAttr = " style=\"" + strip($st.getText()) + "\"";
-         html.append("<p" + styleAttr + ">" + escapeHtml(content) + "</p>\n");
-      }
-    ;
+
 
 /* ---------------------------
    Secciones e imágenes
@@ -383,7 +396,6 @@ seccion
          html.append("</section>\n");
       }
     ;
-
 
 // imagenList devuelve un String con tags <img>
 imagenList
@@ -410,6 +422,16 @@ atributo
     : key=IDENT ':' val=STRING NL?
       {
          html.append("<p><strong>" + escapeHtml($key.getText()) + ":</strong> " + escapeHtml(strip($val.getText())) + "</p>\n");
+      }
+    ;
+
+texto
+    : 'texto' s=STRING ( 'estilo' st=STRING )? NL?
+      {
+         String content = strip($s.getText());
+         String styleAttr = "";
+         if ($st != null) styleAttr = " style=\"" + strip($st.getText()) + "\"";
+         html.append("<p" + styleAttr + ">" + escapeHtml(content) + "</p>\n");
       }
     ;
 
@@ -455,8 +477,11 @@ tabla_def
           crudFields.clear();
           
           html.append("<section class=\"crud\">\n");
-          html.append("<h2>CRUD: " + escapeHtml(def.table) + "</h2>\n");
+          html.append("<h2>Tabla: " + escapeHtml(def.table) + "</h2>\n");
+          html.append("<iframe src=\"read_" + def.table + ".php\" ");
+          html.append("style=\"width:600px; height:300px; border:none;\"></iframe>\n");
           html.append("</section>\n");
+
       }
     ;
 
